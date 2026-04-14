@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos/estilo.css">
+    
+    <title>POKEMON</title>
+</head>
+<body>
+    <h1 class="titulo">POKEMON 🌋 🫧 ⛰️ 🌪️ 🌩️</h1>
+    <section id="selec_mascota">
+        <h2>Elige tu mascota:</h2>
+
+        <label for="Squirtle">Squirtle</label>
+        <input type="radio" name="mascota" id="Squirtle">
+
+        <label for="Charmander">Charmander</label>
+        <input type="radio" name="mascota" id="Charmander">
+
+        <label for="Sandshrew">Sandshrew</label>
+        <input type="radio" name="mascota" id="Sandshrew">
+        
+        <label for="Butterfree">Butterfree</label>
+        <input type="radio" name="mascota" id="Butterfree">
+        
+        <label for="Quagsire">Quagsire</label>
+        <input type="radio" name="mascota" id="Quagsire">
+        
+        <label for="Charizard">Charizard</label>
+        <input type="radio" name="mascota" id="Charizard">
+
+        <button id="boton_mascota">Seleccionar</button>
+    </section>
+
+    <section id="selec_ataque">
+        <h2>Elige tu ataque</h2>
+        
+        <p>tu mascota <span id="mascota_jugador"></span> tiene <span id="vidas_jugador">3</span> vidas</p>
+        <p>la mascota <span id="mascota_enemigo"></span> del enemigo tiene <span id="vidas_enemigo">3</span> vidas</p>
+
+        <div>
+            <button id="boton_fuego">FUEGO 🌋</button>
+            <button id="boton_agua">AGUA 🫧</button>
+            <button id="boton_tierra">TIERRA ⛰️</button>
+        </div>
+    </section>
+
+    <section id="mensajes">
+    </section>
+
+    <section id="reiniciar">
+        <button id="boton_reiniciar">Reiniciar juego</button>
+    </section>
+
+    <script src="javaScript/script.js"></script>
+</body>
+</html>
