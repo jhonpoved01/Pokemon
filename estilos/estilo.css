@@ -1,19 +1,116 @@
-*{
-    margin: 0;
-    padding: 0;
-}
-
-body{
-    background-image: url("../imagenes/pokemon_1.jpg"); /* Reemplaza con la ruta de tu imagen */
-    background-size: cover;        /* Ajusta la imagen a toda la pantalla */
-    background-repeat: no-repeat;  /* Evita que se repita */
-    background-position: center;  /* Centra la imagen */
-}
 
 
-.titulo {
+/* Sección principal */
+.selec-masc {
     text-align: center;
-    margin-top: 20px;
-    font-family: 'Arial', sans-serif;
-    color: #333;
+    padding: 40px;
 }
+
+/* Título */
+.titulo {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de tarjetas */
+.selec-masc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.selec-masc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Agrupar tarjetas */
+.selec-masc label {
+    margin: 10px;
+}
+
+/* Tarjetas tipo juego 🔥 */
+.tarjeta-Pokemon {
+    display: inline-flex;
+    width: 140px;
+    height: 180px;
+
+    /* 🔥 AQUÍ ESTÁ LA MAGIA */
+    border-radius: 40px;
+
+    align-items: flex-end;
+    justify-content: center;
+    padding: 15px;
+
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+
+    /* Sombras suaves tipo UI moderna */
+    box-shadow: 
+    0 15px 30px rgba(0,0,0,0.15),
+    inset 0 1px 2px rgba(255,255,255,0.2);
+
+    transition: all 0.3s ease;
+}
+/* Hover efecto pro */
+.tarjeta-Pokemon:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Ocultar radio buttons */
+input[type="radio"] {
+    display: none;
+}
+
+/* Cuando seleccionas */
+input[type="radio"]:checked + label,
+label:has(+ input:checked) {
+    transform: scale(1.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border: 3px solid white;
+}
+
+/* Colores por Pokémon 🎮 */
+label[for="Squirtle"] {
+    background: linear-gradient(135deg, #00b0ff, #2979ff);
+}
+
+label[for="Charmander"] {
+    background: linear-gradient(135deg, #ff1744, #d50000);
+}
+
+label[for="Sandshrew"] {
+    background: linear-gradient(135deg, #c6a700, #ffea00);
+}
+
+label[for="Butterfree"] {
+    background: linear-gradient(135deg, #8e24aa, #d500f9);
+}
+
+label[for="Quagsire"] {
+    background: linear-gradient(135deg, #00c853, #64dd17);
+}
+
+label[for="Charizard"] {
+    background: linear-gradient(135deg, #ff6d00, #ff3d00);
+}
+
+/* Botón */
+#boton_mascota {
+    margin-top: 30px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: black;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#boton_mascota:hover {
+    background: #333;
+}
+
