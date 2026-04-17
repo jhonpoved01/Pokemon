@@ -32,7 +32,7 @@ function seleccionar_mascota_jugador() {
     section_seleccionar_mascota.style.display = "none"
 
     let section_seleccionar_ataque = document.getElementById("selec_ataque")
-    section_seleccionar_ataque.style.display = "block"
+    section_seleccionar_ataque.style.display = "flex"
 
     let input_squirtle = document.getElementById("Squirtle")
     let input_Charmander = document.getElementById("Charmander")
@@ -150,21 +150,27 @@ function revisar_vidas(){
 }
 
 function crear_mensaje(resultado){
-        let section_mensajes = document.getElementById("mensajes")
+        let section_mensajes = document.getElementById("resultado")
+        let ataqueJugador = document.getElementById("ataque-jugador")
+        let ataqueEnemigo = document.getElementById("ataque-enemigo")
 
-        let parrafo = document.createElement("p")
-        parrafo.innerHTML = "Tu mascota atacó con " + ataque_jugador + ", la mascota del enemigo atacó con " + ataque_enemigo + " - " + resultado
+        
+        let nuevoAtaqueJugador = document.createElement("p")
+        let nuevoAtaqueEnemigo = document.createElement("p")
 
-        section_mensajes.appendChild(parrafo)
+        section_mensajes.innerHTML = resultado
+        nuevoAtaqueJugador.innerHTML = "Tu mascota atacó con " + ataque_jugador
+        nuevoAtaqueEnemigo.innerHTML = "La mascota del enemigo atacó con " + ataque_enemigo
+
+        
+        ataqueJugador.appendChild(nuevoAtaqueJugador)
+        ataqueEnemigo.appendChild(nuevoAtaqueEnemigo)
 }
 
 function crear_mensaje_final(resultado_final){
-        let section_mensajes = document.getElementById("mensajes")
+        let section_mensajes = document.getElementById("resultado")
 
-        let parrafo = document.createElement("p")
-        parrafo.innerHTML = resultado_final
-
-        section_mensajes.appendChild(parrafo)
+        section_mensajes.innerHTML = resultado_final
 
         let section_reiniciar = document.getElementById("reiniciar")
         section_reiniciar.style.display = "block"
@@ -191,3 +197,62 @@ function aleatorio(min,max){
 
 window.addEventListener("DOMContentLoaded", iniciar_juego)
 
+const carrusel = document.getElementById("carrusel");
+const btnIzq = document.getElementById("btn-izq");
+const btnDer = document.getElementById("btn-der");
+
+const tarjetas = document.querySelectorAll(".tarjeta-Pokemon");
+
+let indexCarrusel = 0;
+
+/* Centrar tarjeta */
+function centrarTarjeta(i) {
+    const tarjeta = tarjetas[i];
+
+    const contenedorWidth = carrusel.offsetWidth;
+    const tarjetaWidth = tarjeta.offsetWidth;
+
+    const scrollPos = tarjeta.offsetLeft - (contenedorWidth / 2) + (tarjetaWidth / 2);
+
+    carrusel.scrollTo({
+        left: scrollPos,
+        behavior: "smooth"
+    });
+
+    tarjetas.forEach(t => t.classList.remove("activa"));
+    tarjeta.classList.add("activa");
+
+    /* 🔥 Aquí conectamos con tu juego */
+    const input = document.getElementById(tarjeta.getAttribute("for"));
+    if (input) input.checked = true;
+}
+
+/* Botones */
+if (btnDer && btnIzq) {
+    btnDer.addEventListener("click", () => {
+        if (indexCarrusel < tarjetas.length - 1) {
+            indexCarrusel++;
+            centrarTarjeta(indexCarrusel);
+        }
+    });
+
+    btnIzq.addEventListener("click", () => {
+        if (indexCarrusel > 0) {
+            indexCarrusel--;
+            centrarTarjeta(indexCarrusel);
+        }
+    });
+}
+
+/* Click en tarjetas */
+tarjetas.forEach((tarjeta, i) => {
+    tarjeta.addEventListener("click", () => {
+        indexCarrusel = i;
+        centrarTarjeta(indexCarrusel);
+    });
+});
+
+/* Inicial */
+window.addEventListener("load", () => {
+    centrarTarjeta(indexCarrusel);
+});

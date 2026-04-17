@@ -1,79 +1,118 @@
-
-
-/* Sección principal */
-.selec-masc {
-    text-align: center;
-    padding: 40px;
+/* RESET */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #9dc1f7;
 }
 
-/* Título */
+/* TITULOS */
 .titulo {
+    text-align: center;
     font-size: 40px;
-    margin-bottom: 20px;
+    margin-top: 20px;
 }
 
-/* Contenedor de tarjetas */
-.selec-masc {
+/* SECCIONES */
+.selec-masc, .selec-ataq {
+    text-align: center;
+}
+
+/* 🔥 WRAPPER DEL CARRUSEL */
+.carrusel-wrapper {
     display: flex;
-    flex-direction: column;
     align-items: center;
-}
-
-.selec-masc {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* BOTONES ← → */
+.btn {
+    background: black;
+    color: white;
+    border: none;
+    font-size: 22px;
+    padding: 12px 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #333;
+}
+
+/* CONTENEDOR DEL CARRUSEL */
+.contenedor-carrusel {
+    display: flex;
     gap: 20px;
+    overflow: hidden;
+    width: 500px;
+    scroll-behavior: smooth;
+
+    /* 🔥 EFECTO SUAVIZADO */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/* Agrupar tarjetas */
-.selec-masc label {
-    margin: 10px;
-}
-
-/* Tarjetas tipo juego 🔥 */
+/* TARJETAS 🔥 */
 .tarjeta-Pokemon {
-    display: inline-flex;
-    width: 140px;
+    position: relative;
     height: 180px;
-
-    /* 🔥 AQUÍ ESTÁ LA MAGIA */
     border-radius: 40px;
 
-    align-items: flex-end;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
     padding: 15px;
 
     color: white;
     font-weight: bold;
     cursor: pointer;
 
-    /* Sombras suaves tipo UI moderna */
-    box-shadow: 
-    0 15px 30px rgba(0,0,0,0.15),
-    inset 0 1px 2px rgba(255,255,255,0.2);
-
     transition: all 0.3s ease;
-}
-/* Hover efecto pro */
-.tarjeta-Pokemon:hover {
-    transform: translateY(-10px) scale(1.05);
+
+    box-shadow: 
+        0 15px 30px rgba(0,0,0,0.15),
+        inset 0 1px 2px rgba(255,255,255,0.2);
 }
 
-/* Ocultar radio buttons */
+/* IMAGENES */
+.tarjeta-Pokemon img{
+    width: 30px;
+}
+
+/* EFECTO LUZ INTERNA 💎 */
+.tarjeta-Pokemon::before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 60%;
+    top: 10%;
+    left: 10%;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.1);
+    filter: blur(10px);
+}
+
+/* HOVER */
+.tarjeta-Pokemon:hover {
+    transform: scale(1.05);
+}
+
+/* 🔥 TARJETA ACTIVA (CENTRO) */
+.tarjeta-Pokemon.activa {
+    transform: scale(1.3);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+
+/* OCULTAR RADIOS */
 input[type="radio"] {
     display: none;
 }
 
-/* Cuando seleccionas */
-input[type="radio"]:checked + label,
-label:has(+ input:checked) {
-    transform: scale(1.1);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    border: 3px solid white;
-}
-
-/* Colores por Pokémon 🎮 */
+/* COLORES POR POKEMON 🎮 */
 label[for="Squirtle"] {
     background: linear-gradient(135deg, #00b0ff, #2979ff);
 }
@@ -98,12 +137,12 @@ label[for="Charizard"] {
     background: linear-gradient(135deg, #ff6d00, #ff3d00);
 }
 
-/* Botón */
+/* BOTON SELECCIONAR */
 #boton_mascota {
     margin-top: 30px;
-    padding: 10px 20px;
+    padding: 12px 25px;
     border: none;
-    border-radius: 20px;
+    border-radius: 25px;
     background: black;
     color: white;
     cursor: pointer;
@@ -114,3 +153,28 @@ label[for="Charizard"] {
     background: #333;
 }
 
+/* BOTONES DE ATAQUE */
+#selec_ataque button {
+    margin: 10px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* MENSAJES */
+#mensajes {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* REINICIAR */
+#reiniciar {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.selec-ataq{
+    display: flex;
+    flex-direction: column;
+}
